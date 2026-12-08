@@ -775,7 +775,8 @@ function createCopyButton(track, index) {
       clearTimeout(resetTimer);
       button.textContent = t('copiedText');
       button.classList.add('downloaded');
-      showStatusToast(t('copiedSuccessToast'), 'success');
+      const copiedBytes = new Blob([text]).size;
+      showStatusToast(`${t('copiedSuccessToast')} · ${formatBytes(copiedBytes)}`, 'success');
       resetTimer = setTimeout(() => {
         button.textContent = t('copyText');
         button.classList.remove('downloaded');
@@ -808,6 +809,7 @@ function triggerDownload(track, format, video) {
     chrome.downloads.download({ url: dataUrl, filename, saveAs: false }, () => {
       if (chrome.runtime.lastError) downloadWithAnchor(dataUrl, filename);
     });
+    showStatusToast(`${t('downloaded')} · ${format.toUpperCase()} · ${formatBytes(blob.size)}`, 'success');
   };
   reader.readAsDataURL(blob);
 }
@@ -1504,11 +1506,14 @@ function updateProgress(percent, text) {
 }
 
 function flashButton(button) {
-  const originalText = button.textContent;
+  if (!button.dataset.origLabel) {
+    button.dataset.origLabel = button.textContent;
+  }
+  clearTimeout(button._flashTimer);
   button.textContent = t('downloaded');
   button.classList.add('downloaded');
-  setTimeout(() => {
-    button.textContent = originalText;
+  button._flashTimer = setTimeout(() => {
+    button.textContent = button.dataset.origLabel || button.textContent;
     button.classList.remove('downloaded');
   }, 1200);
 }

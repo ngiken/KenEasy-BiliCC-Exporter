@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.5 - 2026-12-08
+
+Subtitle export feedback polish and rapid-click button label fix.
+
+- **Export & Copy Size Feedback**: Subtitle download and clipboard copy toast notifications now include the formatted payload size (e.g. `· 12.4 KB`) using the existing `formatBytes` helper and toast styling.
+- **Fixed Rapid Double-Click Button Label Overwrite**: Guarded `flashButton()` with `dataset.origLabel` and timer clearing so rapid consecutive clicks on TXT/SRT/VTT/JSON buttons never leave the button label stuck on `Saved`.
+- **Zero Permission Changes**: `manifest.json` permissions and host permissions remain completely unchanged.
+
 ## 3.0.4 - 2026-11-27
 
 Bilibili CDN anti-leech (HTTP 567 / 403) recovery and SPA quality-picker reliability fix.
